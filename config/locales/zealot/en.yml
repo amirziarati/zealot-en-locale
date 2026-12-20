@@ -152,7 +152,7 @@ en:
       third_party_auth: Third-party Auth
       ldap: LDAP
       oidc: OpenID Connect
-      feishu: Feihsu
+      feishu: Feishu
       github: Github
       gitlab: Gitlab
       google_oauth: Google OAuth
@@ -372,7 +372,7 @@ en:
       title: Edit app
     new_owner:
       title: Switch to new owner
-      user_hint: You will be remove from this app after select the other user!
+      user_hint: You will be removed from this app after selecting the other user!
     archives:
       title: Archived App
     web_hooks:
@@ -662,7 +662,7 @@ en:
       already_expired: Expired %{time}
       expired: Expired now!
       related_app: Release related
-      related_body: This teardown was relates with %{link}
+      related_body: This teardown report is associated with %{link}
       unkonwn: Unknown
       metadata: Metadata
       app_name: App name
@@ -713,7 +713,7 @@ en:
       cert_version: Version
       cert_serial: Serial
       cert_issuer: Issuer
-      cert_algorithem: Algorithem
+      cert_algorithem: Algorithm
       cert_subject: Subject
       cert_digest: Digest
       cert_length: Length
@@ -966,11 +966,11 @@ en:
       body: Current settings will be restored to default values, please confirm!
     confirm:
       title: Destroy confirm?
-      body: Once the data is deleted it will be permanently unrecoverable or unrecoverable, please operate with caution!
+      body: Once the data is deleted it will be permanently unrecoverable, please operate with caution!
     destroy_apple_key:
       title: Destroy Apple Developer
       body: |
-        Once %{name} is deleted, it will be permanently unrecoverable or unrecoverable,
+        Once %{name} is deleted, it will be permanently unrecoverable,
         please operate with caution!
     install_issue:
       title: Install issues and the solution
