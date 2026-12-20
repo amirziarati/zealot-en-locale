@@ -30,25 +30,25 @@ en:
         locked: Locked
         inactive: Inactive
         never_logged_in: Never logged in
-        destroy_user: Destroy
+        destroy_user: Delete
         destroy_user_confirm: Are you sure you want to delete the `%{user}` user?
       edit:
         title: Edit user
         active_link: Active link
-        active_link_tip: If the inviting user does not receive the activation email.
+        active_link_tip: Use this if the invited user did not receive the activation email.
         resend: Resend activation email
         profile: Profile
         collaborators: Collaborators
         api_token: API Token
         lock_user: Lock
         unlock_user: Unlock
-        destroy_user: Destroy
+        destroy_user: Delete
       lock:
         message: "User %{user} has been locked."
       unlock:
         message: "User %{user} has been unlocked."
       resend_confirmation:
-        message: "Re-sent the confirmation email to user %{user}."
+        message: "Confirmation email resent to %{user}."
     web_hooks:
       title: Webhooks
       index:
@@ -59,8 +59,8 @@ en:
         number: "#"
         url: URL
         channels: Channels
-        not_found: Not found any Webhook.
-        create_web_hook_from_channel_inside: Create the Webhook via inside the channel of app, You can edit, destroy them here.
+        not_found: No webhooks found.
+        create_web_hook_from_channel_inside: Webhooks are created from within an app channel; you can edit or delete them here.
       show:
         title: Webhook detail
       new:
@@ -69,9 +69,9 @@ en:
         title: Edit Webhook
       messages:
         success:
-          enable: Enabled the Webhook successfully
-          disable: Disabled the Webhook successfully
-          test: Test sent successfully
+          enable: Webhook enabled
+          disable: Webhook disabled
+          test: Test event sent
     apple_keys:
       title: Apple Developer
       new:
@@ -85,7 +85,7 @@ en:
         created_at: Created at
         new_apple_key: :admin.apple_keys.new.title
         not_found:
-          title: Not found Apple Developer.
+          title: No Apple Developer accounts found.
           body_html: Click the button <i class="fa-regular fa-plus-square"></i> New Apple Developer on the top-right.
       show:
         title: :admin.apple_keys.title
@@ -93,8 +93,8 @@ en:
         key_metadata: Key
         devices: Devices
         sync_now: Sync now
-        last_synced_at: Last synced at %{time} ago
-        never_sync: Never sync
+        last_synced_at: Last synced %{time} ago
+        never_sync: Never synced
         download_private_key: Download private key
         udid: :udid.show.udid
         udid_name: :udid.show.name
@@ -103,7 +103,7 @@ en:
         udid_related_apps: Related Apps
         udid_created_at: Created at
       create:
-        successful: Created Apple Developer successfully
+        successful: Apple Developer account created
     apple_teams:
       edit:
         title: Edit team metadata
@@ -115,7 +115,7 @@ en:
         smtp_verify_inprocess: Testing
         restart_to_apply: Restart to apply
         service_restarting: Restarting
-        service_restarted: Applying
+        service_restarted: Restarted
         restart_required: Restart required
       update:
         title: Edit setting
@@ -135,8 +135,8 @@ en:
       presets: Presets
       preset_schemes: Default schemes
       preset_role: Default user role
-      preset_install_limited: In-App install limited
-      preset_install_limited_hint: Specific mobile applications can not be installed (E.g. WeChat, Dingtalk etc.), using keywords of User Agent to guide open the browser to install
+      preset_install_limited: Limit in-app installs
+      preset_install_limited_hint: Some apps cannot be installed in-app (e.g. WeChat, DingTalk); a User-Agent check redirects users to their browser to complete the install
       per_page: Per page
       max_per_page: Max per page
       switch_mode: Switch mode
@@ -148,7 +148,7 @@ en:
       passwordless_login_enabled_hint: Enable or disable passwordless login via email links.
       guest_mode: Guest mode
       demo_mode: Demo mode
-      demo_mode_hint: Enable demo mode will RESET data daily, CAN NOT destroy or edit default admin user profile, Filtered secure key and read only
+      demo_mode_hint: Demo mode resets all data daily. The default admin profile cannot be deleted or edited, security keys are filtered, and the system is read-only
       third_party_auth: Third-party Auth
       ldap: LDAP
       oidc: OpenID Connect
@@ -157,8 +157,8 @@ en:
       gitlab: Gitlab
       google_oauth: Google OAuth
       smtp: Email SMTP
-      mailer_default_from: Default email send from
-      mailer_default_reply_to: Default email reply to
+      mailer_default_from: Default email "from" address
+      mailer_default_reply_to: Default email reply-to address
       mailer_options: Options
       analytics: Analytics
       google_analytics_id: Google Analytics ID
@@ -170,7 +170,7 @@ en:
       show_footer_version: Show Zealot version information in the footer.
       show_footer_openapi_endpoints: Show OpenAPI documentation endpoints in the footer.
       empty_value: Empty
-      no_editable_key: Read only
+      no_editable_key: Read-only
       reset: Reset to default value
     system_info:
       title: System information
@@ -188,19 +188,19 @@ en:
         cpu_core:
           one: "%{count} Core"
           other: "%{count} Cores"
-        fail_detect_cpu: Fail to detect CPU information
+        fail_detect_cpu: Could not detect CPU information
         memory_info: Memory
-        fail_detect_memory: Fail to detect memory information
+        fail_detect_memory: Could not detect memory information
         disk_info: Disk
-        lauched_time: Launched time
+        lauched_time: Launched at
         volume_mounted: Volume mounted
-        fail_detect_disk: Fail to detect disk information
+        fail_detect_disk: Could not detect disk information
         system_environment: System environment
         file_permissions: File permissions
         ruby_gems: Ruby Gems
         logs: Logs
         new_version: "A new update is available "
-        dev_new_version: Found new version (dev mode)
+        dev_new_version: New version available (dev mode)
         messages:
           file_permissions_tip: If you see a warning icon in the list above it means that the paths are not writable, which may cause Zealot to be unavailable or abnormal.
           path_not_exist: Path does not exist
@@ -215,7 +215,7 @@ en:
         key: Key
         scopes: Scopes
         schedule: Schedule
-        next_schedule_at: Next schedule at
+        next_schedule_at: Next run at
         enabled: Enabled
         run_backup: Run a backup
         edit: Edit
@@ -224,8 +224,8 @@ en:
           one: "%{count} App"
           other: "%{count} Apps"
         not_found:
-          title: Not found any backup
-          body_html: Click the button to <i class="fa-regular fa-plus-square"></i> new a backup.
+          title: No backups found
+          body_html: Click <i class="fa-regular fa-plus-square"></i> to create a backup.
       show:
         title: "%{key} backup"
         run_backup: Run a backup
@@ -246,10 +246,10 @@ en:
           pack: Packing
           remove_old: Remove old backups
           cleanup: Clean up
-        unknown_job_status: Unknown happened! Try again or report to zealot developer please.
+        unknown_job_status: Something unknown went wrong! Please try again or report this to the Zealot developers.
         not_found:
-          title: Not found any backup file
-          body_html: Click the button to <i class="fa-regular fa-play-circle"></i> new a backup file.
+          title: No backup files found
+          body_html: Click <i class="fa-regular fa-play-circle"></i> to create a backup file.
       new:
         title: New backup
         schedule: Schedule
@@ -274,11 +274,11 @@ en:
       index:
         title: :admin.logs.title
         loading: Loading ...
-        error_message: "Log fetch failed, return status code: "
+        error_message: "Failed to fetch logs, status code: "
     services:
       smtp_verify:
-        success: SMTP mailer service configuration verified successfully
-        smtp_method_only: Only SMTP mailer method is supported
+        success: SMTP configuration verified successfully
+        smtp_method_only: Only the SMTP delivery method is supported
         no_mailer_configuration: No mailer configuration found
   dashboard:
     title: Dashboard
@@ -295,7 +295,7 @@ en:
       title: Timeline
       upload_full_version_release: Released a build %{release_version} (%{build_version})
       upload_auto_version_release: Released a build %{version}
-      not_found: Not found any released.
+      not_found: No releases found.
   apps:
     title: Apps
     sidebar:
@@ -318,37 +318,37 @@ en:
           body_html: Create your first app with the <i class="fa-regular fa-plus-square"></i> New app button.
         archived:
           title: No archived apps
-          body: Apps you archive show up here.
+          body: Apps you archive will appear here.
       no_match:
         title: No matching apps
-        body: No app matched "%{query}".
+        body: No apps match "%{query}".
         clear: Clear search
     show:
       new_scheme: New scheme
       edit_app: Edit app
-      destroy_app: Destroy app
+      destroy_app: Delete app
       archive_app: Archive app
       unarchive_app: Unarchive app
       archived: Archived
       new_channel: New Channel
       edit_scheme: Edit Scheme
-      destroy_scheme: Destroy Scheme
+      destroy_scheme: Delete scheme
       edit_channel: Edit Channel
-      destroy_channel: Destroy Channel
+      destroy_channel: Delete channel
       retained_build: Retained builds
       disabled_new_build_callout: Disabled new build callout
       enabled_new_build_callout: Enabled new build callout
       total_builds: Total builds
-      not_found_channel: Not found any channel.
+      not_found_channel: No channels found.
       not_found_scheme:
-        title: Not found any scheme.
+        title: No schemes found.
         body_html: |
-          <p>Click the button to <i class="fa-regular fa-plus-square"></i> new a scheme.</p>
-          <p>Usually use a matter of classifying the app, for example in terms of the development process it can be divided: </p>
+          <p>Click <i class="fa-regular fa-plus-square"></i> to create a scheme.</p>
+          <p>Schemes classify an app — for example, by development stage: </p>
           <ul>
             <li>Debug, Adhoc, Public test and Production</li>
           </ul>
-          <p>Use the stores in Android app:</p>
+          <p>For Android apps, distribute through stores such as:</p>
           <ul>
             <li>Google Play, Samsung Galaxy Store, TapTap, F-Droid and more</li>
           </ul>
@@ -378,20 +378,20 @@ en:
     web_hooks:
       index:
         not_found:
-          title: Not found any Webhook!
+          title: No webhooks found!
           body_html: Click the button <i class="fa-regular fa-plus-square"></i> New Webhook
     messages:
       failture:
-        not_found_app_by_version: "Not found app version: %{version}"
-        not_found_app: Not found app by id %{id}, redirect to list of app
+        not_found_app_by_version: "App version not found: %{version}"
+        not_found_app: App with id %{id} not found, redirecting to the app list
         missing_schemes_and_channels: Missing both schemes and channels.
       confirm:
-        delete_app: Confirm to destroy `%{name}` app and all related data of schemes, channels and uploaded releases?
-        delete_app_scheme: Confirm to destroy `%{name}` scheme and all related data of channels and uploaded releases?
-        delete_app_channel: Confirm to destroy `%{name}` channel and all related data of uploaded releases?
-        delete_collaborator: Confirm to destroy `%{name}` collaborator?
-        archive_app: Confirm to archive `%{name}` app and disable to upload any new release?
-        unarchive_app: Confirm to unarchive `%{name}` app and enable to upload new release?
+        delete_app: Delete the `%{name}` app along with all its schemes, channels and uploaded releases?
+        delete_app_scheme: Delete the `%{name}` scheme along with all its channels and uploaded releases?
+        delete_app_channel: Delete the `%{name}` channel along with all its uploaded releases?
+        delete_collaborator: Remove the `%{name}` collaborator?
+        archive_app: Archive the `%{name}` app and prevent new releases from being uploaded?
+        unarchive_app: Unarchive the `%{name}` app and allow new releases to be uploaded again?
   collaborators:
     default:
       title: Collaborator
@@ -404,7 +404,7 @@ en:
   schemes:
     title: Schemes
     show:
-      empty_channel: Not found any channel.
+      empty_channel: No channels found.
     new:
       title:
         with_name: "New scheme for %{app}"
@@ -415,7 +415,7 @@ en:
         without_name: Edit scheme
   channels:
     title: Channels
-    subtitle: "Scheme %{total_scheme} Channel %{total_channel}"
+    subtitle: "Schemes: %{total_scheme}, Channels: %{total_channel}"
     show:
       scheme: :schemes.title
       channel: :channels.title
@@ -429,13 +429,13 @@ en:
       download_filename_type_item:
         version_datetime: "{channel_slug}_{release_version}_{build_version}_{datetime}.{ext}"
         original_filename: Use the original file name of the uploaded file
-      match_rule: Match Rule %{value}
+      match_rule: "Match rule: %{value}"
       wildmatch: (wild match)
       total_releases: Total uploads
-      channel_key: Channel KEY
+      channel_key: Channel key
       edit_channel: Edit channel
       none: None
-      not_found: Not found any releases, click the button <i class="fa-regular fa-plus-square"></i> upload a release.
+      not_found: No releases yet. Click <i class="fa-regular fa-plus-square"></i> to upload a release.
       id: ID
       build_version: Build version
       git_branch: Branch
@@ -447,7 +447,7 @@ en:
       major_versions: Major versions
       release_version: Release version
       total_version: Versions
-      empty_version: Not found any release with this version!
+      empty_version: No releases with this version!
       view_more: View More
       view_app: View App
       app_detail: View App
@@ -476,7 +476,7 @@ en:
         delete_all: Delete all
     messages:
       errors:
-        not_found_channel: Not found any channel by id %{id}, redirect to app list
+        not_found_channel: Channel with id %{id} not found, redirecting to the app list
   releases:
     title: Build
     sources:
@@ -484,7 +484,7 @@ en:
       api: API
     show:
       enter_password: Enter password
-      app_touch_menu: Click menu right-top corner
+      app_touch_menu: Tap the menu in the top-right corner
       app_open_in_safari: Choose "Open in Safari" and install
       app_open_in_webbrower: Open with any browser and install
       new_build_released: New build found!
@@ -497,7 +497,7 @@ en:
       native_codes: Native codes
       multi_native_codes: Universal
       filesize: File size
-      uploaded_at: Uploaded time %{date}
+      uploaded_at: Uploaded at %{date}
       git_branch: Git branch
       git_commit: Git commit SHA
       source: Source
@@ -507,12 +507,12 @@ en:
       install: Install
       download: Download
       installing: Installing ...
-      installed: Re-Install
+      installed: Reinstall
       cert_expired: Certificate expired
       missing_file: Missing file
       more: More builds
-      cannot_install_cause_of_certificate_expired: Why can not install app with expired certificate?
-      cannot_install_or_untrusted_enterprise_developer: Occurred "Untrusted Enterprise Developer" or app failed to install?
+      cannot_install_cause_of_certificate_expired: Why can't an app with an expired certificate be installed?
+      cannot_install_or_untrusted_enterprise_developer: Got an "Untrusted Enterprise Developer" error, or the app failed to install?
       last_ten_uploads: Activity
       upload_full_version_release: :'dashboard.timeline.upload_full_version_release'
       upload_auto_version_release: :'dashboard.timeline.upload_auto_version_release'
@@ -523,36 +523,36 @@ en:
       sync_devices_feature: Enable synchronize device
       apple_team_link: https://zealot.ews.im/docs/user-guide/administrator/apple-team
       qrcode: QR Code
-      scan_qrcode_with_any_supported_app: Use QR code scanner to install the app
+      scan_qrcode_with_any_supported_app: Scan the QR code with any scanner app to install
       major_versions: :channels.show.major_versions
       view_detail: Channel page
-      custom_fields_invalid_json_format: Can not render custom fields, use array type not string value of JSON.
-      app_was_archived: Read only for archived app.
+      custom_fields_invalid_json_format: Custom fields could not be rendered; the JSON value must be an array, not a string.
+      app_was_archived: This app is archived and read-only.
     new:
       title: Upload new build
     install:
       show:
-        not_found: Can not download, missing binary file.
+        not_found: Cannot download — the binary file is missing.
     messages:
       default_changelog: |
-        Not found changelog, cause:
+        No changelog available. Possible reasons:
 
-        - The developer is lazy without leaving anything 😂
-        - Error occurred 👽
+        - The developer was too lazy to write one 😂
+        - An error occurred 👽
       errors:
         upload_to_archived_app: App %{app} has been archived and new versions cannot be uploaded.
-        not_found_release_and_redirect_to_channel: Not found release or had been destroyed, redirect to channel page
-        not_found_release_and_redirect_to_latest_release: Not found release or had been destroyed, redirect to the latest release page
+        not_found_release_and_redirect_to_channel: Release not found or deleted, redirecting to the channel page
+        not_found_release_and_redirect_to_latest_release: Release not found or deleted, redirecting to the latest release page
         not_found: Not found
-        not_found_app: App not found or had been destroyed
-        not_found_release: Not found any build of channel
+        not_found_app: App not found or deleted
+        not_found_release: No builds found in this channel
         redirect_to_app_list: Redirect to app list
         reidrect_channel_detal: Redirect to channel page
-        deleted_manually: Maybe destroy by developer.
-        deleted_programly: Maybe clean up by enabled auto clean job.
-        not_found_really: Not found this build.
+        deleted_manually: It may have been deleted by the developer.
+        deleted_programly: It may have been removed by the automatic cleanup job.
+        not_found_really: This build could not be found.
         invalid_password: Invalid password
-        bundle_id_not_matched: "Bundle id or package name not matched between release %{got} and rule %{expect}"
+        bundle_id_not_matched: "Bundle ID / package name mismatch between release %{got} and rule %{expect}"
   debug_files:
     title: Debug files
     form:
@@ -599,43 +599,43 @@ en:
         one: File
         other: Files
     device:
-      processing: Processing in background, take a coffee break ...
+      processing: Processing in the background — grab a coffee ...
       refresh_page:
-        'If there is no change for a long time, please try to refresh this page.
+        'If nothing changes for a long time, try refreshing this page.
 
-        This message is still displayed after several refreshes, please go to the admin panel to check if there is any exception in the "background tasks".'
-      reparse_required: Missing identifier or package name, may be needs reprocess.
+        If this message is still shown after several refreshes, check the background tasks in the admin panel for errors.'
+      reparse_required: Missing identifier or package name; it may need to be reprocessed.
       main_target: Main target
       arch: Architecture(s)
       libraries: Libraries
-      file_nums: Numbers of file
+      file_nums: Number of files
       file_size: File size
     reprocess:
-      success: Reprocess request successful
+      success: Reprocessing requested successfully
     help:
       title: Help center
       body_html: |
-        <h4>What is debug file, how to location?</h4>
+        <h4>What is a debug file and how do I find it?</h4>
         <h5>iOS</h5>
-        <p>Locate with XCode:</p>
+        <p>Locate it in Xcode:</p>
         <ul>
           <li>Open XCode app and choose menu "Window" -> "Organizer"</li>
-          <li>Select the project and found Archives" in "Products"</li>
+          <li>Select the project and find "Archives" under "Products"</li>
           <li>Select build -> "Show in Finder" to open .xcarchive folder</li>
           <li>Right click -> "Display package" -> dSYMs</li>
           <li>Zip the dSYM file</li>
         </ul>
         <p>
-          Enabled generate dSYM in XCode: "Build Settings" -> "Build Options":
+          Enable dSYM generation in Xcode: "Build Settings" -> "Build Options":
           <code>Debug Information Format = "DWARF with dSYM File"</code>
         </p>
-        <p>Or you can try "Download Debug Symbols" in XCode Organizer</p>
+        <p>Or try "Download Debug Symbols" in Xcode Organizer</p>
 
         <h5>Android</h5>
         <p>
-          It means Mapping Files, use it to restore
+          On Android these are Proguard mapping files, used to restore
           <a href="https://developer.android.com/studio/build/shrink-code?hl=zh-cn">proguard</a>
-          code to debug.
+          code for debugging.
         </p>
   teardowns:
     title: Teardowns
@@ -654,14 +654,14 @@ en:
       actions: Action
       anonymous: Anonymous
       not_found:
-        title: Not found any teardown!
-        body_html: Click the button <i class="fa-regular fa-plus-square"></i> New teardown
+        title: No teardown reports found!
+        body_html: Click <i class="fa-regular fa-plus-square"></i> to create a teardown report
     show:
       title: "%{name} teardown"
       expired_in: Expire in %{time}
       already_expired: Expired %{time}
       expired: Expired now!
-      related_app: Release related
+      related_app: Related release
       related_body: This teardown report is associated with %{link}
       unkonwn: Unknown
       metadata: Metadata
@@ -673,7 +673,7 @@ en:
       android_min_sdk: Minimum SDK
       android_target_sdk: Target SDK
       file_size: File size
-      release_type: release type
+      release_type: Release type
       min_ios_version: Minimum iOS version
       min_tvos_version: Minimum tvOS version
       min_macos_version: Minimum OS version
@@ -728,7 +728,7 @@ en:
       certificate_lineage_node: "Level %{index}: %{name}"
       certificate_lineage_flags: "Flags %{flags}"
       certificate_lineage_algorithm: "Parent signature algorithm ID %{id}"
-      mobileprovision: Mobileprovision
+      mobileprovision: Mobile Provision
       uuid: UUID
       mobileprovision_name: Name (Type)
       team_id: Team ID
@@ -751,7 +751,7 @@ en:
       title: Help center
       body_html: |
         <p>
-          Click the button <i class="fa-regular fa-plus-square"></i> to upload app and review it inside:
+          Click <i class="fa-regular fa-plus-square"></i> to upload an app and review its contents:
         </p>
         <table class="d-table">
           <tr>
@@ -806,52 +806,52 @@ en:
     messages:
       upload_events: "%{name} uploaded release %{version}"
       download_events: "%{name} %{version} downloaded"
-      changelog_events: "%{name} %{version} update the changelog"
+      changelog_events: "%{name} %{version} updated the changelog"
       unknown_events: "%{name} triggered unknown event: %{event}"
       errors:
         not_found_file: "Not found debug file: %{message}"
-        not_support_file_type: Not support file type
-        failed_get_metadata: Failed to parse, make sure supported file type and unhardened
+        not_support_file_type: Unsupported file type
+        failed_get_metadata: Parsing failed. Make sure the file type is supported and the app is not hardened.
         unknown_parse: "Unknown parse error: %{message} (%{class})"
-        choose_supported_file_type: "Choose support file type: .apk/.abb/.ipa/.mobileprovision or macOS.app.zip file"
+        choose_supported_file_type: "Choose a supported file type: .apk/.abb/.ipa/.mobileprovision or macOS .app.zip"
   udid:
     title: Fetch UDID
     index:
       apple_tip: Use iPhone or iPad to scan the QR Code to install
-      macos_tip: System limited to detect macOS's chip. choose to use the iPhone and iPad scan code or press button to get the device UDID please.
+      macos_tip: macOS chips can't be detected directly. Use an iPhone or iPad to scan the QR code, or press the button to get your device's UDID.
       nonapple_tip: :udid.index.apple_tip
       fetch_udid: Fetch your UDID now
       app_open_in_safari: Choose "Open in Safari" and fetch
       app_open_in_webbrower: Open with any browser and fetch
       help:
-        title: Why need to install profile to fetch your UDID?
+        title: Why do I need to install a profile to fetch my UDID?
         body_html: |
           <p class="list-decimal px-5">
             UDID is an abbreviation for Unique Device Identifier. The UDID is a feature provided by Apple to identify iOS devices.
             Apple uses the UDID to communicate between Apple servers and individual iOS devices. This allows Apple to associate the
-            Apple ID and the Cloud ID with the corresponding iOS device. Each iOS device has an unique ID.
+            Apple ID and the Cloud ID with the corresponding iOS device. Each iOS device has a unique ID.
           </p>
           <p>
             The UDID of your iOS devices is needed if you want to install alpha and beta iOS apps onto your device before they are released to the official apple store.
           </p>
-          <strong>Following the steps:</strong>
+          <strong>Follow these steps:</strong>
           <ol>
-            <li>Click "Accept" to fetching the profile file.</li>
-            <li>Open installed Profile.
+            <li>Click "Accept" to download the profile file.</li>
+            <li>Open the installed profile.
               <ol>
                 <li>iOS: Open "Setting.app" -> "Downloaded profile" -> "Fetch device's UDID" -> Install.</li>
                 <li>macOS: Open the profile named <code>install.mobileconfig</code> then open "System Settings" and click "Profile" in left sidebar menu.</li>
               </ol>
             </li>
-            <li>After install it will open Safari and redirect a result page then delete the profile automatically.</li>
+            <li>After installation, Safari will open with a result page, and the profile will be removed automatically.</li>
           </ol>
     show:
       title: Device
       metadata: Metadata
-      registered_but_no_related_app: Device was registered to Apple Developer, but not found any related app.
-      registered_with_related_apps: Device was registered to Apple Developer, install app below.
-      register: Device is unregistered, choose Apple Developer to register.
-      unregistered: New device found, copy the UDID to Apple Developer!
+      registered_but_no_related_app: This device is registered with an Apple Developer account, but no related apps were found.
+      registered_with_related_apps: This device is registered with an Apple Developer account. Install an app below.
+      register: This device is not registered. Select an Apple Developer account to register it.
+      unregistered: New device found — copy the UDID to your Apple Developer account!
       registered_apps: Registered apps
       udid: UDID
       serial: Serial
@@ -874,33 +874,33 @@ en:
       team_name: Team Name
       team_id: Team ID
       register_device: Register
-      related_apple_keys_not_found: Not found any Apple Team.
+      related_apple_keys_not_found: No Apple Developer teams found.
       related_apps_not_found_with_registered_device:
-        "This device is registered by synchronization service,
+        "This device was registered by the sync service,
 
-        but your device does not have an associated application to upload yet."
-      related_apps_not_found: This device may be not register or related app not uploaded yet.
+        but it is not associated with any app available for upload yet."
+      related_apps_not_found: This device may not be registered, or its related apps have not been uploaded yet.
     edit:
       information: Device Stats
     install:
       title: Fetch Device UDID Profile
       organization: Apple UDID Authorization Service
       description: |
-        ↑↑↑↑ "Unsigned" or "Not Verfied" is normal display.
+        ↑↑↑↑ "Unsigned" or "Not Verified" is normal.
 
-        Install this temporary profile to find and display the UDID on your device. It is automatically removed from device right after get your UDID.
-        Authorized request by %{name}: %{url}
+        Install this temporary profile to find and display the UDID on your device. It is removed automatically once your UDID is retrieved.
+        Authorization requested by %{name}: %{url}
 
   web_hooks:
     title: :admin.web_hooks.title
     create: :admin.web_hooks.new.title
     enable: Enabled
     shared: Shared
-    not_found: Not found any webhook
+    not_found: No webhooks found
     current_channel: Current channel
     test: Send test event
     disable: Disable
-    destroy: Destroy
+    destroy: Delete
     new:
       title: :admin.web_hooks.new.title
     edit:
@@ -910,7 +910,7 @@ en:
       events: Events
       channels: Channels
     messages:
-      parse_done_and_refreshing: "Teardown done, refresh page ..."
+      parse_done_and_refreshing: "Teardown complete, refreshing page ..."
   settings:
     title: :admin.settings.title
     preset_schemes:
@@ -933,10 +933,10 @@ en:
   download:
     releases:
       show:
-        not_found: Not found release
+        not_found: Release not found
     debug_files:
       show:
-        not_found: Not found debug file
+        not_found: Debug file not found
   api:
     unauthorized_channel_key: Unauthorized channel key
     unauthorized_token: Unauthorized user token
@@ -950,55 +950,55 @@ en:
           release: Release
       version_exist:
         show:
-          not_found: Not found release
-          missing_params: combo with bundle_id, release_version, build_version or bundle_id, git_commit
+          not_found: Release not found
+          missing_params: Provide bundle_id + release_version + build_version, or bundle_id + git_commit
     schemes:
       index:
-        not_found: Couldn't find Scheme with App ID=%{id}
+        not_found: Scheme not found for App ID=%{id}
     debug_files:
       download:
         default:
-          not_found: Not found debug file
+          not_found: Debug file not found
 
   modals:
     reset:
       title: Reset confirmation
-      body: Current settings will be restored to default values, please confirm!
+      body: Current settings will be restored to their default values. Continue?
     confirm:
-      title: Destroy confirm?
+      title: Confirm deletion
       body: Once the data is deleted it will be permanently unrecoverable, please operate with caution!
     destroy_apple_key:
-      title: Destroy Apple Developer
+      title: Delete Apple Developer account
       body: |
         Once %{name} is deleted, it will be permanently unrecoverable,
         please operate with caution!
     install_issue:
-      title: Install issues and the solution
+      title: Installation issues and solutions
       body_html: |
         <ol class="list-decimal px-5">
           <li>
             If you manually install an app on iOS 9+, you must also manually establish trust.
             Follow the steps to install: Settings.app -> General -> Profile -> Select Profile -> Trust.
           </li>
-          <li>If you manually install an Adhoc app, make sure uninstall the same app from App Store!!</li>
+          <li>If you manually install an Ad Hoc app, make sure to uninstall the App Store version first!</li>
         </ol>
     cert_expired_issues:
       title: iOS signature certificate issues
       body_html: |
         <ol class="list-decimal px-5">
           <li>
-            In iOS, Apple has designed a signature verification mechanism for apps developed, tested,
-            and shelved in order to prevent apps from being distributed in the App Store app store.
-            The signature certificate is valid for one year from the date of issuance. After the expiration,
-            you need to re-generate and re-sign the app before you can continue to install it.
+            iOS verifies app signatures to prevent unauthorized distribution outside the App Store.
+            Signing certificates are valid for one year from the date of issuance.
+            After a certificate expires,
+            the app must be re-signed before it can be installed again.
           </li>
-          <li>Tell the developer to go to the Apple developer website to regenerate the signature certificate, build app and upload it.</li>
-          <li>Regenerating a signed certificate will not have any effect on the previous application, i. e. once expired it will always be expired, unless re-sign the app.</li>
+          <li>Ask the developer to regenerate the signing certificate on the Apple Developer website, rebuild the app, and upload it.</li>
+          <li>Regenerating the certificate does not affect previously built apps — an expired app stays expired until it is re-signed.</li>
         </ol>
     sponsor:
       title: Support Zealot Project Development
       more_channels: More channels
-      intro: Zealot is an open-source project dedicated to providing mobile app developers with a simple and easy-to-use internal distribution platform. If you find Zealot helpful in your work, we welcome your support for our development through the following channels
+      intro: Zealot is an open-source project dedicated to providing mobile app developers with a simple and easy-to-use internal distribution platform. If you find Zealot helpful in your work, please consider supporting our development through the channels below
       outro: Your support is the driving force for our progress! Thank you for choosing Zealot as your app distribution solution.
     tooltip:
       delete: Delete
@@ -1006,7 +1006,7 @@ en:
       close: Close
       cancel: Cancel
       confirm: Confirm
-      destroy: Destroy
+      destroy: Delete
       okay: OK
 
   demo:
@@ -1042,7 +1042,7 @@ en:
         title: This page is not available in the requested format.
         content: The requested format is not supported for this page.
       "410":
-        title: The page you were looking for doesn't exist here anymore.
+        title: The page you were looking for is no longer available.
       "422":
         content: Security verification failed. Are you blocking cookies?
         title: Security verification failed
@@ -1050,51 +1050,51 @@ en:
         title: Too many requests
       "500":
         content: We're sorry, but something went wrong on our end.
-        title: This page is not correct
+        title: Internal server error
       "503":
-        title: The page could not be served due to a temporary server failure.
+        title: Service temporarily unavailable due to a server error.
     messages:
       homepage_title: homepage
       goback_title: Go back
       blank: Can't be blank
-      inclusion: Not included in the list of optional values.
-      only_integer: Must be number
-      json_format: Must be JSON standard format
-      not_authorized_policy: "No authorized operate %{model} on %{query} action"
-      not_match_url: "Not match page: %{url}"
+      inclusion: is not included in the list
+      only_integer: must be an integer
+      json_format: must be valid JSON
+      not_authorized_policy: "Not authorized to %{query} %{model}"
+      not_match_url: "Page does not match: %{url}"
       unexpected_parameter: "Unexpected parameter: %{value}"
       length_range: "Length range: %{minimum} ~ %{maximum}"
       optional_value: "Optional value: %{value}"
       invaild_in_demo_mode: Forbidden in demo mode
-      record_existed: "%{model} record existed."
+      record_existed: "%{model} already exists."
       development_only: Development only
-      database_connection_error: Database server connect failed
-      goback_or_redirect_to_homepage: you may %{goback_link} or return to %{homepage_link}
+      database_connection_error: Database connection failed
+      goback_or_redirect_to_homepage: you can %{goback_link} or return to %{homepage_link}
       record_not_found: Record not found
       user_not_found: User not found
       api_not_found: API not found
-      app_archived: App %{name} was archived, can not process current action.
-      cannot_lock_default_admin: Default admin user can not be locked.
+      app_archived: App %{name} is archived; this action cannot be performed.
+      cannot_lock_default_admin: The default admin user cannot be locked.
   active_job:
     webhook:
       failures:
-        empty_release: Not found any release to send test webhook.
+        empty_release: No releases available for a test webhook.
         empty_url: Webhook URL is empty.
         send_failed: "Failed to send webhook to %{url}: %{error}"
     debug_file:
       success: Debug file (%{id}) parsed.
       failures:
-        not_found_file: Debug file is missing with unknown issue.
+        not_found_file: Debug file is missing for an unknown reason.
         not_matched_bundle_id: "Not found bundle id with selected app: %{bundle_id}"
         unknown_format: Unknown debug file format.
         unknown_parse: "Unexpected error while parsing the debug file: %{message}"
     backup:
       success: "%{key} backup created successfully."
       failures:
-        max_keeps_limited: "%{key} backup maximum limit value was zero"
+        max_keeps_limited: "%{key} backups: the maximum number kept is set to zero"
         dump_command: "Executing dump backup commands failed: %{message}"
         restore_command: "Executing restore backup commands failed: %{message}"
-        storage_full: "Not enough disk space, please check the backup storage: %{key}"
+        storage_full: "Not enough disk space — please check the backup storage: %{key}"
   activerecord:
     models:
       app: App
@@ -1128,55 +1128,55 @@ en:
       create: "Created %{key} successfully"
       update: "Updated %{key} successfully"
       archived: "Archived %{key} successfully"
-      unarchived: "Actived %{key} successfully"
+      unarchived: "Unarchived %{key} successfully"
       destroy: "Deleted %{key} successfully"
       reset: "Reset %{key} to default value successfully"
-      update_and_restart: "Updated %{key} successfully, needs restart to apply"
-      reset_and_restart: "Reset %{key} to default value successfully, needs restart to apply"
+      update_and_restart: "Updated %{key}; restart required for changes to apply"
+      reset_and_restart: "Reset %{key} to default; restart required for changes to apply"
     errors:
       messages:
-        same_value: "%{key} not change, skip to update"
+        same_value: "%{key} is unchanged; update skipped"
         invaild_json: Invalid JSON format
         invaild_jb: Invalid format
-        incorrect_json_format: Unknown JSON format
+        incorrect_json_format: Unrecognized JSON format
         empty_json_value: JSON value is empty
-        unknown: "%{key} fail to operated"
+        unknown: "Failed to operate on %{key}"
       models:
         setting:
-          default_message: "Please check the following problems for '%{key}':"
+          default_message: "Please fix the following problems for '%{key}':"
         collaborator:
           attributes:
             owner:
-              unique: Owner only one user
+              unique: There can be only one owner
         apple_key:
           attributes:
             issuer_id:
-              missing_distribution_certificate: Create distribution certificate then try again
+              missing_distribution_certificate: Create a distribution certificate, then try again
             key_id:
-              unauthorized: Without authority, please check issuer id and private key
-              forbidden: Without permission, Apple key needs developer or high permissions
-              required_agreement_missing_or_expired: Apple key needs agreement, please login to Apple Developer and accept the agreement
+              unauthorized: Unauthorized — please check the issuer ID and private key
+              forbidden: Insufficient permissions — the Apple key requires developer or higher access
+              required_agreement_missing_or_expired: The Apple Developer agreement is missing or expired — sign in to Apple Developer and accept it
               unknown: "Unknown error: %{message}"
             devices:
-              invalid_value: Register device %{value} was invalid
-              api: "Apple return error: %{message}"
+              invalid_value: Device registration for %{value} was invalid
+              api: "Apple API error: %{message}"
               unknown: "Unknown error: %{message}"
             checksum:
-              taken: matched, the private key was existed
+              taken: A private key with this checksum already exists
         udid:
           attributes:
             name:
-              invalid_value: Register device %{value} was invalid
-              api: "Apple return error: %{message}"
+              invalid_value: Device registration for %{value} was invalid
+              api: "Apple API error: %{message}"
               unknown: "Unknown error: %{message}"
         debug_file:
           attributes:
             app_id:
-              blank: Select the application to be associated
+              blank: Select an app to associate
             file:
-              blank: Choose a zip file with supported type
+              blank: Choose a supported zip file
             checksum:
-              taken: matched, the debug file was existed
+              taken: A debug file with this checksum already exists
         backup:
           attributes:
             schedule:
@@ -1184,11 +1184,11 @@ en:
         release:
           attributes:
             file:
-              not_enough_space: "is %{file_size}. Disk space only left %{disk_free} is not enough to upload"
+              not_enough_space: "is %{file_size}, but only %{disk_free} of free disk space remains — not enough to upload"
   user_mailer:
     omniauth_welcome_email:
       subject: Welcome to %{title}
-      default_password: "You authorized the third-party service to register Zealot, Here is the password:"
+      default_password: "You signed up for Zealot via a third-party service. Here is your password:"
   devise:
     confirmations:
       new:
@@ -1196,7 +1196,7 @@ en:
     registrations:
       new:
         error: Error!
-        register_closed: Close to register now, contact the administrator please.
+        register_closed: Registration is currently closed. Please contact the administrator.
         register: Register
       edit:
         change_appearance: Change appearance
@@ -1206,7 +1206,7 @@ en:
         api_token: API Token
     normal:
       title: Normal
-      user_login_disabled: User authentication is disabled, please contact the administrator.
+      user_login_disabled: User sign-in is disabled. Please contact the administrator.
     ldap:
       title: LDAP
       username: LDAP Username
@@ -1269,7 +1269,7 @@ en:
         create: Start Teardown
         update: Update Teardown
       debug_file:
-        create: Upload Debug file
+        create: Upload debug file
       setting:
         create: Save
         update: Update
