@@ -1096,6 +1096,20 @@ en:
         restore_command: "Executing restore backup commands failed: %{message}"
         storage_full: "Not enough disk space, please check the backup storage: %{key}"
   activerecord:
+    models:
+      app: App
+      scheme: App scheme
+      channel: Channel
+      release: Release
+      collaborator: Collaborator
+      apple_key: Apple developer account
+      udid: Device UDID
+      debug_file: Debug file
+      teardown: App teardown
+      setting: Setting
+      web_hook: Web hook
+      device: Test device
+      backup: Backup
     attributes:
       channel:
         name: Channel name
@@ -1104,6 +1118,10 @@ en:
       web_hook:
         channel_ids: Enabled channels
         channel_id: Enabled channels
+        url: Web hook URL
+        body: Custom message body
+      release:
+        file: App file
       collaborator:
         owner: Owner
     success:
