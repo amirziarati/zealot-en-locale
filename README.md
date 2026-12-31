@@ -4,9 +4,7 @@
   <h1>Zealot</h1>
 
   <h4>
-    开源自部署持续集成一切跟应用有关事情，接入任意 CI 系统一切自动化处理，企业多年实战经验，独立部署提供企业打包分发流程、上传应用全套流程方案 En Taro Adun! 🖖
-    <br />
-    Continuous everything. Automate the lifecycle of your apps. Connect your CI to build in the cloud, test on thousands of real devices, distribute to beta testers and app stores. All in one place.
+    Continuous everything. Automate the lifecycle of your apps. Connect your CI to build in the cloud, test on thousands of real devices, distribute to beta testers and app stores. All in one place. En Taro Adun! 🖖
   </h4>
 
   <a href="https://github.com/tryzealot/zealot/blob/develop/CHANGELOG.md">
@@ -32,51 +30,58 @@
     <a href="https://zealot.ews.im/docs/developer-guide">Developer guide</a> •
     <a href="https://zealot.ews.im/docs/user-guide">User guide</a>
   </div>
-
-  <div>
-    <a href="https://zealot.ews.im/zh-Hans/docs/self-hosted">自部署</a> •
-    <a href="https://zealot.ews.im/zh-Hans/docs/developer-guide/api">API 接口</a> •
-    <a href="https://zealot.ews.im/zh-Hans/docs/developer-guide">开发者资源</a> •
-    <a href="https://zealot.ews.im/zh-Hans/docs/user-guide">用户使用手册</a>
-  </div>
 </div>
 
 ![Zealot Showcase](https://github.com/tryzealot/docs/blob/main/static/img/showcase-light.png#gh-light-mode-only)
 ![Zealot Showcase](https://github.com/tryzealot/docs/blob/main/static/img/showcase-dark.png#gh-dark-mode-only)
 
-## 特性
+> **This is a private fork** of [tryzealot/zealot](https://github.com/tryzealot/zealot)
+> (branch `en-locale-default`) maintained for self-hosted deployment.
+> Its purpose is a complete, high-quality **English localization** of the Zealot
+> admin UI, plus a staff engineering review
+> ([STAFF_ENGINEERING_REVIEW_2026-12-29.md](STAFF_ENGINEERING_REVIEW_2026-12-29.md)).
+> The English locale file is bind-mounted read-only into the production Docker
+> container (see `../zealot-deploy/docker-compose.yml`), so changes here take
+> effect on the next container (re)creation.
 
-- 🌏 **多平台应用托管**: macOS、iOS、Android（apk/aab）、Windows、Linux 泛平台
-- 📱 **测试设备一网打进**: 自动同步 iOS 测试设备信息，允许一键注册新设备到苹果开发者
-- 🧑‍💻 **丰富开发者套件**: 提供 REST API、[iOS][zealot-ios-sdk]、[Android][android-android-sdk] SDK 以及 [fastlane][fastlane-plugin-zealot] 自动化构建插件
-- 💥 **剖析应用内部的秘密**: 解读 iOS、Android 应用或 iOS 描述文件的元信息
-- 🚨 **内置多种事件通知**: 数据可自定义 Income WebHook 到任意通知服务
-- 🗄 **多渠道分类管理**: 自由划分不同场景不同产品形态的应用渠道管理
-- 🎳 **多架构部署**: amd86/arm64 及各种部署方案应有尽有
-- 🔑 **第三方登录**: 飞书、Gitlab、Github、Google、LDAP 和 OIDC 一键授权
-- 🌑 **黑暗模式**: 黑夜白昼自由切换
+## Features (from upstream)
 
-## 在线演示
+- 🌏 **Multi-platform app hosting**: macOS, iOS, Android (apk/aab), Windows, Linux and generic platforms
+- 📱 **Test devices under one roof**: automatically sync iOS test-device info; register new devices to the Apple Developer portal in one click
+- 🧑‍💻 **Rich developer toolkit**: REST API, [iOS][zealot-ios-sdk] and [Android][android-android-sdk] SDKs, and the [fastlane][fastlane-plugin-zealot] automation plugin
+- 💥 **Dissect what's inside your apps**: parse metadata of iOS/Android app binaries and iOS provisioning profiles
+- 🚨 **Built-in event notifications**: customize incoming webhooks to any notification service
+- 🗄 **Multi-channel management**: organize app channels freely by scenario and product shape
+- 🎳 **Multi-architecture deployment**: amd64/arm64 with a variety of deployment options
+- 🔑 **Third-party sign-in**: Feishu, GitLab, GitHub, Google, LDAP and OIDC out of the box
+- 🌑 **Dark mode**: switch between light and dark at will
 
-- 演示地址：https://tryzealot.ews.im
-- 中文账户: `cn_admin@zealot.com` / `ze@l0t`
-- English Account: `en_admin@zealot.com` / `ze@l0t`
+## Live demo (upstream)
 
-> **注意**: 演示服务中的数据每日都会重新初始化，不对用户上传的应用承担任何法律风险，后果自负！
+- Demo site: https://tryzealot.ews.im
+- English account: `en_admin@zealot.com` / `ze@l0t`
 
-## 成为捐赠者
+> **Note**: the demo environment is re-initialized daily and carries no warranty;
+> do not rely on it for anything important.
+
+## Fork-specific notes
+
+- **Base**: upstream `develop` @ `b6597f3b`; production image runs tag `6.2.2` (`4e60b233`).
+  The histories are grafted — see the staff engineering review for why a plain
+  rebase is impossible and how to rebase with `git rebase --onto 4e60b233`.
+- **Locale coverage**: `config/locales/zealot/en.yml` covers every key present in
+  the 6.2.2 tag's file (verified by parsed key-set diff and by resolving every
+  key through the `i18n` gem inside the running production container).
+- **Remotes**: `origin` = this private fork (push allowed); `upstream` =
+  tryzealot/zealot (fetch only, push URL disabled).
+
+## Become a donor (upstream)
 
 <table>
   <tr>
     <td align="center">
-      <a href="https://afdian.com/a/icyleaf">
-        <img src="https://afdian.com/static/img/icons/android-chrome-192x192.png" height="46" width="46" alt="爱发电" title="使用爱发电赞助" />
-      </a><br />
-      <sub>爱发电捐赠</sub>
-    </td>
-    <td align="center">
       <a href="https://github.com/sponsors/icyleaf">
-        <img src="https://camo.githubusercontent.com/369f5e3f574fd9693f5b1b6e193eb5211827ccacd0eec91ede06f7574e20f0c7/68747470733a2f2f6769746875622e6769746875626173736574732e636f6d2f696d616765732f6d6f64756c65732f736974652f73706f6e736f72732f6c6f676f2d6d6f6e612e737667" width="46" height="46" alt="Github Sponsor" title="Become a Github Sponsor" />
+        <img src="https://camo.githubusercontent.com/369f5e3f574fd9693f5b1b6e193eb5211827ccacd0eec91ede06f7574e20f0c7/68747470733a2f2f6769746875622e6769746875622e636f6d2f696d616765732f6d6f64756c65732f736974652f73706f6e736f72732f6c6f676f2d6d6f6e612e737667" width="46" height="46" alt="Github Sponsor" title="Become a Github Sponsor" />
       </a><br />
       <sub>Become A Sponsor</sub>
     </td>
@@ -89,11 +94,11 @@
   </tr>
 </table>
 
-## 开发统计
+## Development statistics
 
 ![Alt](https://repobeats.axiom.co/api/embed/caba5e356c0e8258d395aaa9f70fec475a2eb643.svg "Repobeats analytics image")
 
-## 发布协议
+## License
 
 [MIT][mit-link]
 

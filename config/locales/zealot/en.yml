@@ -26,6 +26,7 @@ en:
         role: Role
         status: Status
         last_login_time: Last login time
+        action: Action
         activated: Activated
         locked: Locked
         inactive: Inactive
@@ -40,6 +41,8 @@ en:
         profile: Profile
         collaborators: Collaborators
         api_token: API Token
+        api: API
+        token: Token
         lock_user: Lock
         unlock_user: Unlock
         destroy_user: Delete
@@ -58,6 +61,7 @@ en:
           other: Notification Links
         number: "#"
         url: URL
+        action: Action
         channels: Channels
         not_found: No webhooks found.
         create_web_hook_from_channel_inside: Webhooks are created from within an app channel; you can edit or delete them here.
@@ -78,11 +82,14 @@ en:
         title: New Apple Developer
       index:
         title: :admin.apple_keys.title
-        teams: Teams
+        teams:
+          one: Team
+          other: Teams
         number: "#"
         team_name: Team name
         team_id: Team ID
         created_at: Created at
+        action: Action
         new_apple_key: :admin.apple_keys.new.title
         not_found:
           title: No Apple Developer accounts found.
@@ -107,12 +114,18 @@ en:
     apple_teams:
       edit:
         title: Edit team metadata
+    database_analytics:
+      title: Database analytics
+      index:
+        title: :admin.database_analytics.title
     settings:
       title: Settings
       index:
         title: :admin.settings.title
         smtp_verify: Test
         smtp_verify_inprocess: Testing
+        smtp_verify_success: Verification successful
+        smtp_verify_failed: Verification failed
         restart_to_apply: Restart to apply
         service_restarting: Restarting
         service_restarted: Restarted
@@ -218,6 +231,7 @@ en:
         next_schedule_at: Next run at
         enabled: Enabled
         run_backup: Run a backup
+        action: Action
         edit: Edit
         database: Database
         app:
@@ -228,6 +242,7 @@ en:
           body_html: Click <i class="fa-regular fa-plus-square"></i> to create a backup.
       show:
         title: "%{key} backup"
+        action: Action
         run_backup: Run a backup
         backup_files: Backup files
         filename: Filename
@@ -312,6 +327,9 @@ en:
         active: Active
         archived: Archived
         all: All
+      not_found:
+        title: No apps found
+        body_html: Click the button <i class="fa-regular fa-plus-square"></i> New app on the top-right.
       empty:
         active:
           title: No apps yet
@@ -340,6 +358,7 @@ en:
       enabled_new_build_callout: Enabled new build callout
       total_builds: Total builds
       not_found_channel: No channels found.
+      not_found_channel_body_html: No channels found. Click the button to <i class="fa-regular fa-plus-square"></i> create a channel.
       not_found_scheme:
         title: No schemes found.
         body_html: |
@@ -375,6 +394,11 @@ en:
       user_hint: You will be removed from this app after selecting the other user!
     archives:
       title: Archived App
+      index:
+        title: Archived apps
+        not_found:
+          title: No archived apps found
+          body_html: You can archive an app when it is no longer under maintenance or has had no activity for a long time.
     web_hooks:
       index:
         not_found:
@@ -433,6 +457,7 @@ en:
       wildmatch: (wild match)
       total_releases: Total uploads
       channel_key: Channel key
+      upload_release: Upload a release
       edit_channel: Edit channel
       none: None
       not_found: No releases yet. Click <i class="fa-regular fa-plus-square"></i> to upload a release.
@@ -448,6 +473,7 @@ en:
       release_version: Release version
       total_version: Versions
       empty_version: No releases with this version!
+      empty_version_shortly: Nothing yet
       view_more: View More
       view_app: View App
       app_detail: View App
@@ -488,6 +514,8 @@ en:
       app_open_in_safari: Choose "Open in Safari" and install
       app_open_in_webbrower: Open with any browser and install
       new_build_released: New build found!
+      not_latest_release: New release found!
+      view_latest_version: View the latest version
       released_new_version: "%{version_link} released %{time} ago!"
       name: App
       version: Auto Version
@@ -518,12 +546,15 @@ en:
       upload_auto_version_release: :'dashboard.timeline.upload_auto_version_release'
       changelog: Changelog
       devices:
-        one: Test device
-        other: Test devices
+        one: "%{count} test device (UDID)"
+        other: "%{count} test devices (UDID)"
+      devices_with_count: "%{count} test devices (UDID)"
+      debug_file: "%{type} matched"
       sync_devices_feature: Enable synchronize device
       apple_team_link: https://zealot.ews.im/docs/user-guide/administrator/apple-team
       qrcode: QR Code
       scan_qrcode_with_any_supported_app: Scan the QR code with any scanner app to install
+      scan_qrcode_with_any_suppprted_app: Use your phone's camera to install it
       major_versions: :channels.show.major_versions
       view_detail: Channel page
       custom_fields_invalid_json_format: Custom fields could not be rendered; the JSON value must be an array, not a string.
@@ -564,6 +595,12 @@ en:
       uploaded_at: Uploaded %{time} ago
       proguard: Proguard
       dsym: dSYM
+      android_count: Proguard
+      ios_count: dSYM
+      empty_content: No debug files found.
+      not_found:
+        title: No debug files found
+        body_html: Click the button <i class="fa-regular fa-plus-square"></i> upload a debug file on the top-right.
       processing: Processing
       parse_failed: Parse failed
       files_count:
@@ -599,6 +636,8 @@ en:
         one: File
         other: Files
     device:
+      number: "#%{value}"
+      title: "%{app} %{device} debug file"
       processing: Processing in the background — grab a coffee ...
       refresh_page:
         'If nothing changes for a long time, try refreshing this page.
@@ -641,6 +680,10 @@ en:
     title: Teardowns
     new:
       title: New teardown
+      file: File
+      choose_file: Choose file
+      file_hint: Supports iPhone IPA, Android APK/AAB, macOS MobileProvision and macOS .app.zip, and Windows EXE files
+      submit: Parse metadata
     create:
       create: :teardowns.new.title
     index:
@@ -701,9 +744,8 @@ en:
       developer_certs:
         one: Developer Certificate
         other: Developer Certificates
-      capabilities:
-        one: Capability
-        other: Capabilities
+      developer_certs_list: "Developer Certificates (%{count})"
+      capabilities: Capabilities
 
       devise_list: "Device list (%{count})"
       cert: "Cert %{index}"
@@ -722,6 +764,7 @@ en:
       cert_fignger: "Fingerprint %{digest}"
       signature_not_found: Not found
       signature_verified: "Verified"
+      signature_unverified: "Unverified (work in progress)"
       signature_invalid: "Verification failed"
       signature_unsupported: "Verification unsupported"
       certificate_lineage: Certificate lineage
@@ -1204,6 +1247,8 @@ en:
         change_password: Change password
         update_password: Update password
         api_token: API Token
+        api: API
+        token: Token
     normal:
       title: Normal
       user_login_disabled: User sign-in is disabled. Please contact the administrator.
@@ -1244,26 +1289,28 @@ en:
           openidconnect: OpenID
   helpers:
     submit:
-      # user:
-      #   create: Create
-      #   update: Update
-      # app:
-      #   create: Create
-      #   update: Update
-      # collaborator:
-      #   create: Create
-      #   update: Update
-      # scheme:
-      #   create: Create
-      #   update: Update
-      # channel:
-      #   create: Create
-      #   update: Update
+      user:
+        create: Create
+        update: Update
+      app:
+        create: Create
+        update: Update
+      collaborator:
+        create: Create
+        update: Update
+      scheme:
+        create: Create
+        update: Update
+      channel:
+        create: Create
+        update: Update
       release:
         create: Upload App
-      # web_hook:
-      #   create: Create new webhook
-      #   update: Update
+      web_hook:
+        create: Create
+        update: Update
+      apple_key:
+        create: Create
       teardown:
         submit: Teardown
         create: Start Teardown
@@ -1277,17 +1324,9 @@ en:
         update: Update
       backup:
         create: Create Backup
+        update: Update
       device:
         update: Update Name
-      # apple_key:
-      #   create: Create
-      # apple_team:
-      #   update: Update
-      # backup:
-      #   create: Create
-      #   update: Update
-      # device:
-      #   update: Update
   views:
     pagination:
       truncate: ...
